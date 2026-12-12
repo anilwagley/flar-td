@@ -1,0 +1,27 @@
+{
+  "experiment": "E8",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "update_payload_bytes": 564,
+  "update_values": 22,
+  "model_payload_bytes": 1314,
+  "local_fit_ms_largest_org": 18.61,
+  "largest_org_samples": 430,
+  "round_seconds_5_orgs_in_process": 0.0483,
+  "machine": {
+    "python": "3.12.10",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel"
+  }
+}

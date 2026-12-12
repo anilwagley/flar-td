@@ -1,0 +1,1094 @@
+{
+  "experiment": "E1",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "description": "Held-out F1/recall/precision/AUC per organization after 20 rounds; local-only and pooled are single fits.",
+  "methods": {
+    "always_serious": {
+      "cedar-valley-health": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.2567,
+          "std": 0.0237,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.408,
+          "std": 0.03,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.2567,
+          "std": 0.0237,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "riverbend-community": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.275,
+          "std": 0.016,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4312,
+          "std": 0.0197,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.275,
+          "std": 0.016,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "pine-hollow-cah": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.3203,
+          "std": 0.0361,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4842,
+          "std": 0.0414,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.3203,
+          "std": 0.0361,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "mesa-ridge-clinic": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.313,
+          "std": 0.0285,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4761,
+          "std": 0.0329,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.313,
+          "std": 0.0285,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "lakeshore-family": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.329,
+          "std": 0.0319,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4943,
+          "std": 0.0361,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.329,
+          "std": 0.0319,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "macro": {
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.2988,
+          "std": 0.0105,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4588,
+          "std": 0.0121,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.2988,
+          "std": 0.0105,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "local_only": {
+      "cedar-valley-health": {
+        "recall": {
+          "mean": 0.6681,
+          "std": 0.0479,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4779,
+          "std": 0.0818,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5533,
+          "std": 0.0576,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7213,
+          "std": 0.0499,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7776,
+          "std": 0.0327,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.993,
+          "std": 0.015,
+          "n": 10
+        }
+      },
+      "riverbend-community": {
+        "recall": {
+          "mean": 0.5968,
+          "std": 0.1207,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4933,
+          "std": 0.0655,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5314,
+          "std": 0.0528,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.713,
+          "std": 0.0477,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7465,
+          "std": 0.0493,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9695,
+          "std": 0.0313,
+          "n": 10
+        }
+      },
+      "pine-hollow-cah": {
+        "recall": {
+          "mean": 0.5985,
+          "std": 0.2037,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.508,
+          "std": 0.1611,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4971,
+          "std": 0.0438,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.621,
+          "std": 0.1203,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6975,
+          "std": 0.0226,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8936,
+          "std": 0.1442,
+          "n": 10
+        }
+      },
+      "mesa-ridge-clinic": {
+        "recall": {
+          "mean": 0.6565,
+          "std": 0.159,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.3569,
+          "std": 0.0453,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4505,
+          "std": 0.0377,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.5037,
+          "std": 0.1077,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5779,
+          "std": 0.0877,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8462,
+          "std": 0.1839,
+          "n": 10
+        }
+      },
+      "lakeshore-family": {
+        "recall": {
+          "mean": 0.5718,
+          "std": 0.3219,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4676,
+          "std": 0.1734,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4243,
+          "std": 0.1291,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.559,
+          "std": 0.1452,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6409,
+          "std": 0.0347,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.7213,
+          "std": 0.3292,
+          "n": 10
+        }
+      },
+      "macro": {
+        "recall": {
+          "mean": 0.6183,
+          "std": 0.0829,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4607,
+          "std": 0.0478,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4913,
+          "std": 0.038,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6236,
+          "std": 0.0344,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6881,
+          "std": 0.0225,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8847,
+          "std": 0.0842,
+          "n": 10
+        }
+      }
+    },
+    "flar_td": {
+      "cedar-valley-health": {
+        "recall": {
+          "mean": 0.643,
+          "std": 0.1044,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5104,
+          "std": 0.1411,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5483,
+          "std": 0.0592,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7233,
+          "std": 0.0764,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7787,
+          "std": 0.035,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9933,
+          "std": 0.0141,
+          "n": 10
+        }
+      },
+      "riverbend-community": {
+        "recall": {
+          "mean": 0.5558,
+          "std": 0.1163,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5453,
+          "std": 0.1182,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5312,
+          "std": 0.0505,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.729,
+          "std": 0.0699,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7419,
+          "std": 0.0375,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9817,
+          "std": 0.0456,
+          "n": 10
+        }
+      },
+      "pine-hollow-cah": {
+        "recall": {
+          "mean": 0.5597,
+          "std": 0.114,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6208,
+          "std": 0.146,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5637,
+          "std": 0.0231,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7227,
+          "std": 0.0657,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7343,
+          "std": 0.0266,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9876,
+          "std": 0.0289,
+          "n": 10
+        }
+      },
+      "mesa-ridge-clinic": {
+        "recall": {
+          "mean": 0.5008,
+          "std": 0.1509,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5791,
+          "std": 0.1049,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5102,
+          "std": 0.0668,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.711,
+          "std": 0.0443,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7095,
+          "std": 0.039,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9779,
+          "std": 0.0407,
+          "n": 10
+        }
+      },
+      "lakeshore-family": {
+        "recall": {
+          "mean": 0.4817,
+          "std": 0.1256,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6092,
+          "std": 0.1239,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5166,
+          "std": 0.0523,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7097,
+          "std": 0.0505,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.704,
+          "std": 0.0365,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9724,
+          "std": 0.0467,
+          "n": 10
+        }
+      },
+      "macro": {
+        "recall": {
+          "mean": 0.5482,
+          "std": 0.1119,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.573,
+          "std": 0.1207,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.534,
+          "std": 0.0207,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7191,
+          "std": 0.0569,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7337,
+          "std": 0.0144,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9826,
+          "std": 0.0339,
+          "n": 10
+        }
+      }
+    },
+    "flar_td_no_noise": {
+      "cedar-valley-health": {
+        "recall": {
+          "mean": 0.6808,
+          "std": 0.0536,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4817,
+          "std": 0.077,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5599,
+          "std": 0.0518,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7237,
+          "std": 0.0487,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7858,
+          "std": 0.0306,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "riverbend-community": {
+        "recall": {
+          "mean": 0.595,
+          "std": 0.0958,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5192,
+          "std": 0.0665,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5478,
+          "std": 0.0458,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7303,
+          "std": 0.0456,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7582,
+          "std": 0.0471,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 10
+        }
+      },
+      "pine-hollow-cah": {
+        "recall": {
+          "mean": 0.5944,
+          "std": 0.0644,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5758,
+          "std": 0.0793,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5794,
+          "std": 0.035,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.725,
+          "std": 0.0341,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7508,
+          "std": 0.0249,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9905,
+          "std": 0.0212,
+          "n": 10
+        }
+      },
+      "mesa-ridge-clinic": {
+        "recall": {
+          "mean": 0.543,
+          "std": 0.0997,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5538,
+          "std": 0.0802,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5383,
+          "std": 0.0402,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7123,
+          "std": 0.0338,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7212,
+          "std": 0.033,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9967,
+          "std": 0.0105,
+          "n": 10
+        }
+      },
+      "lakeshore-family": {
+        "recall": {
+          "mean": 0.53,
+          "std": 0.1004,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5884,
+          "std": 0.0475,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5517,
+          "std": 0.0528,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.722,
+          "std": 0.0233,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7214,
+          "std": 0.0337,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9906,
+          "std": 0.0151,
+          "n": 10
+        }
+      },
+      "macro": {
+        "recall": {
+          "mean": 0.5886,
+          "std": 0.062,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5438,
+          "std": 0.0564,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5554,
+          "std": 0.0104,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7227,
+          "std": 0.0287,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7475,
+          "std": 0.0152,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9956,
+          "std": 0.0068,
+          "n": 10
+        }
+      }
+    },
+    "pooled": {
+      "cedar-valley-health": {
+        "recall": {
+          "mean": 0.6897,
+          "std": 0.0504,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4728,
+          "std": 0.0795,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5561,
+          "std": 0.0516,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7153,
+          "std": 0.0518,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7828,
+          "std": 0.0329,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.993,
+          "std": 0.015,
+          "n": 10
+        }
+      },
+      "riverbend-community": {
+        "recall": {
+          "mean": 0.6015,
+          "std": 0.1047,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5003,
+          "std": 0.0639,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5403,
+          "std": 0.0537,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7194,
+          "std": 0.0495,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.754,
+          "std": 0.0474,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9907,
+          "std": 0.02,
+          "n": 10
+        }
+      },
+      "pine-hollow-cah": {
+        "recall": {
+          "mean": 0.6084,
+          "std": 0.0609,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5619,
+          "std": 0.0875,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5773,
+          "std": 0.032,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.715,
+          "std": 0.042,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7469,
+          "std": 0.0241,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9905,
+          "std": 0.0212,
+          "n": 10
+        }
+      },
+      "mesa-ridge-clinic": {
+        "recall": {
+          "mean": 0.549,
+          "std": 0.0977,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5414,
+          "std": 0.068,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5381,
+          "std": 0.0514,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.709,
+          "std": 0.0343,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7216,
+          "std": 0.0351,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9925,
+          "std": 0.0159,
+          "n": 10
+        }
+      },
+      "lakeshore-family": {
+        "recall": {
+          "mean": 0.5217,
+          "std": 0.0986,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5658,
+          "std": 0.0514,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5381,
+          "std": 0.0593,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7107,
+          "std": 0.0263,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7189,
+          "std": 0.0337,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9877,
+          "std": 0.0159,
+          "n": 10
+        }
+      },
+      "macro": {
+        "recall": {
+          "mean": 0.5941,
+          "std": 0.0616,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5284,
+          "std": 0.052,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.55,
+          "std": 0.012,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7139,
+          "std": 0.029,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7448,
+          "std": 0.0148,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9909,
+          "std": 0.0094,
+          "n": 10
+        }
+      }
+    }
+  },
+  "curves": {
+    "flar_td": {
+      "mean": [
+        0.4546,
+        0.5067,
+        0.4987,
+        0.4998,
+        0.5207,
+        0.5259,
+        0.5263,
+        0.52,
+        0.5202,
+        0.5364,
+        0.5393,
+        0.5387,
+        0.5357,
+        0.5369,
+        0.543,
+        0.5412,
+        0.5445,
+        0.5331,
+        0.5326,
+        0.534
+      ],
+      "std": [
+        0.0767,
+        0.0281,
+        0.0408,
+        0.0401,
+        0.0266,
+        0.0186,
+        0.0243,
+        0.0359,
+        0.04,
+        0.0155,
+        0.0172,
+        0.0181,
+        0.0154,
+        0.0154,
+        0.0204,
+        0.0193,
+        0.0219,
+        0.0211,
+        0.0194,
+        0.0207
+      ]
+    },
+    "flar_td_no_noise": {
+      "mean": [
+        0.5502,
+        0.5529,
+        0.5564,
+        0.5565,
+        0.5565,
+        0.5561,
+        0.5561,
+        0.5559,
+        0.5557,
+        0.5554,
+        0.5555,
+        0.5548,
+        0.5551,
+        0.5552,
+        0.5559,
+        0.5557,
+        0.556,
+        0.5558,
+        0.5554,
+        0.5554
+      ],
+      "std": [
+        0.0125,
+        0.0117,
+        0.0132,
+        0.0129,
+        0.0107,
+        0.0098,
+        0.0092,
+        0.01,
+        0.0092,
+        0.0089,
+        0.0093,
+        0.0092,
+        0.0089,
+        0.0094,
+        0.0098,
+        0.01,
+        0.0104,
+        0.0103,
+        0.0103,
+        0.0104
+      ]
+    }
+  },
+  "published_versions": {
+    "mean": 8.7,
+    "std": 2.6687,
+    "n": 10
+  },
+  "rejected_attempts": {
+    "mean": 11.3,
+    "std": 2.6687,
+    "n": 10
+  }
+}

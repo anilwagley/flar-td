@@ -1,0 +1,106 @@
+{
+  "seed": 2026,
+  "sector": "healthcare",
+  "organizations": [
+    {
+      "slug": "cedar-valley-health",
+      "name": "Cedar Valley Health System",
+      "provider_type": "hospital_system",
+      "resolved": 430,
+      "resilience_shift": -0.35,
+      "false_positive_rate": 0.22,
+      "sector": "healthcare",
+      "file": "cedar-valley-health.jsonl"
+    },
+    {
+      "slug": "riverbend-community",
+      "name": "Riverbend Community Hospital",
+      "provider_type": "hospital",
+      "resolved": 165,
+      "resilience_shift": -0.1,
+      "false_positive_rate": 0.17,
+      "sector": "healthcare",
+      "file": "riverbend-community.jsonl"
+    },
+    {
+      "slug": "pine-hollow-cah",
+      "name": "Pine Hollow Critical Access Hospital",
+      "provider_type": "critical_access_hospital",
+      "resolved": 62,
+      "resilience_shift": 0.15,
+      "false_positive_rate": 0.12,
+      "sector": "healthcare",
+      "file": "pine-hollow-cah.jsonl"
+    },
+    {
+      "slug": "mesa-ridge-clinic",
+      "name": "Mesa Ridge Rural Health Clinic",
+      "provider_type": "rural_clinic",
+      "resolved": 36,
+      "resilience_shift": 0.35,
+      "false_positive_rate": 0.1,
+      "sector": "healthcare",
+      "file": "mesa-ridge-clinic.jsonl"
+    },
+    {
+      "slug": "lakeshore-family",
+      "name": "Lakeshore Family Clinic",
+      "provider_type": "rural_clinic",
+      "resolved": 29,
+      "resilience_shift": 0.4,
+      "false_positive_rate": 0.09,
+      "sector": "healthcare",
+      "file": "lakeshore-family.jsonl"
+    },
+    {
+      "slug": "willow-creek-medical",
+      "name": "Willow Creek Medical Center",
+      "provider_type": "hospital",
+      "resolved": 140,
+      "resilience_shift": -0.05,
+      "false_positive_rate": 0.16,
+      "sector": "healthcare",
+      "file": "willow-creek-medical.jsonl"
+    },
+    {
+      "slug": "sandhill-regional",
+      "name": "Sandhill Regional Hospital",
+      "provider_type": "critical_access_hospital",
+      "resolved": 55,
+      "resilience_shift": 0.2,
+      "false_positive_rate": 0.12,
+      "sector": "healthcare",
+      "file": "sandhill-regional.jsonl"
+    },
+    {
+      "slug": "granite-falls-practice",
+      "name": "Granite Falls Family Practice",
+      "provider_type": "rural_clinic",
+      "resolved": 31,
+      "resilience_shift": 0.3,
+      "false_positive_rate": 0.1,
+      "sector": "healthcare",
+      "file": "granite-falls-practice.jsonl"
+    },
+    {
+      "slug": "blue-spruce-clinic",
+      "name": "Blue Spruce Community Clinic",
+      "provider_type": "rural_clinic",
+      "resolved": 26,
+      "resilience_shift": 0.45,
+      "false_positive_rate": 0.08,
+      "sector": "healthcare",
+      "file": "blue-spruce-clinic.jsonl"
+    },
+    {
+      "slug": "copper-basin-health",
+      "name": "Copper Basin Health Center",
+      "provider_type": "rural_clinic",
+      "resolved": 40,
+      "resilience_shift": 0.25,
+      "false_positive_rate": 0.1,
+      "sector": "healthcare",
+      "file": "copper-basin-health.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "experiment": "E2",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "delta": 1e-05,
+  "rows": [
+    {
+      "noise_multiplier": 0.0,
+      "macro": {
+        "recall": {
+          "mean": 0.5886,
+          "std": 0.062,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5438,
+          "std": 0.0564,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5554,
+          "std": 0.0104,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7227,
+          "std": 0.0287,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7475,
+          "std": 0.0152,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9956,
+          "std": 0.0068,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 20.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "epsilon_coordinator": "inf",
+      "epsilon_published_equal_weights": "inf",
+      "epsilon_per_release_coordinator": "inf"
+    },
+    {
+      "noise_multiplier": 0.35,
+      "macro": {
+        "recall": {
+          "mean": 0.5482,
+          "std": 0.1119,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.573,
+          "std": 0.1207,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.534,
+          "std": 0.0207,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7191,
+          "std": 0.0569,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7337,
+          "std": 0.0144,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9826,
+          "std": 0.0339,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 8.7,
+        "std": 2.6687,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 11.3,
+        "std": 2.6687,
+        "n": 10
+      },
+      "epsilon_coordinator": 434.5956882717236,
+      "epsilon_published_equal_weights": 113.19900754699357,
+      "epsilon_per_release_coordinator": 39.952502797743094
+    },
+    {
+      "noise_multiplier": 1.0,
+      "macro": {
+        "recall": {
+          "mean": 0.4843,
+          "std": 0.2356,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5479,
+          "std": 0.1572,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4473,
+          "std": 0.0802,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6677,
+          "std": 0.1186,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6878,
+          "std": 0.033,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8493,
+          "std": 0.189,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 10.3,
+        "std": 4.644,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 9.7,
+        "std": 4.644,
+        "n": 10
+      },
+      "epsilon_coordinator": 77.33009057916195,
+      "epsilon_published_equal_weights": 24.381610883113677,
+      "epsilon_per_release_coordinator": 9.997256146434305
+    },
+    {
+      "noise_multiplier": 2.0,
+      "macro": {
+        "recall": {
+          "mean": 0.5677,
+          "std": 0.2737,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4652,
+          "std": 0.2354,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4017,
+          "std": 0.1139,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.5534,
+          "std": 0.1495,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6143,
+          "std": 0.0587,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.7586,
+          "std": 0.2546,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 13.0,
+        "std": 5.099,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 7.0,
+        "std": 5.099,
+        "n": 10
+      },
+      "epsilon_coordinator": 28.37347380325738,
+      "epsilon_published_equal_weights": 9.997256146434305,
+      "epsilon_per_release_coordinator": 4.377178095681223
+    },
+    {
+      "noise_multiplier": 4.0,
+      "macro": {
+        "recall": {
+          "mean": 0.7806,
+          "std": 0.2608,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.3651,
+          "std": 0.2014,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4188,
+          "std": 0.0826,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.3999,
+          "std": 0.1379,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5575,
+          "std": 0.0813,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8242,
+          "std": 0.2408,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 14.8,
+        "std": 3.0111,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 5.2,
+        "std": 3.0111,
+        "n": 10
+      },
+      "epsilon_coordinator": 11.480022809172567,
+      "epsilon_published_equal_weights": 4.377178095681223,
+      "epsilon_per_release_coordinator": 1.993091404415118
+    },
+    {
+      "noise_multiplier": 8.0,
+      "macro": {
+        "recall": {
+          "mean": 0.7635,
+          "std": 0.233,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.3526,
+          "std": 0.1379,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4329,
+          "std": 0.0412,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.4171,
+          "std": 0.1598,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5531,
+          "std": 0.0879,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8312,
+          "std": 0.1785,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 15.2,
+        "std": 3.1552,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 4.8,
+        "std": 3.1552,
+        "n": 10
+      },
+      "epsilon_coordinator": 4.983306405970708,
+      "epsilon_published_equal_weights": 1.993091404415118,
+      "epsilon_per_release_coordinator": 0.9263415039982292
+    },
+    {
+      "noise_multiplier": 16.0,
+      "macro": {
+        "recall": {
+          "mean": 0.8385,
+          "std": 0.1507,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.3293,
+          "std": 0.096,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4525,
+          "std": 0.0367,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.3869,
+          "std": 0.14,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5301,
+          "std": 0.0891,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.8852,
+          "std": 0.1488,
+          "n": 10
+        }
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 15.9,
+        "std": 2.7669,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 4.1,
+        "std": 2.7669,
+        "n": 10
+      },
+      "epsilon_coordinator": 2.258145363373751,
+      "epsilon_published_equal_weights": 0.9263415039982292,
+      "epsilon_per_release_coordinator": 0.43441638009049616
+    }
+  ]
+}

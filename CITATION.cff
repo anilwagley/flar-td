@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FLAR-TD: Federated Learning for Automated and Resilient Threat Detection"
+version: 1.0.0
+date-released: 2026-12-09
+license: MIT
+authors:
+  - family-names: "Sharma"
+    given-names: "Anil"
+repository-code: "https://github.com/anilwagley/flar-td"
+keywords:
+  - federated learning
+  - differential privacy
+  - healthcare cybersecurity
+  - robust aggregation

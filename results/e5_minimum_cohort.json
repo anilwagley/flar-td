@@ -1,0 +1,72 @@
+{
+  "experiment": "E5",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "min_contributors": 5,
+  "rows": [
+    {
+      "organizations": 3,
+      "published_versions": 0,
+      "outcomes": [
+        "waiting",
+        "waiting",
+        "waiting",
+        "waiting",
+        "waiting"
+      ],
+      "reason": "only 3 contributors, minimum is 5",
+      "trimming_active": false
+    },
+    {
+      "organizations": 4,
+      "published_versions": 0,
+      "outcomes": [
+        "waiting",
+        "waiting",
+        "waiting",
+        "waiting",
+        "waiting"
+      ],
+      "reason": "only 4 contributors, minimum is 5",
+      "trimming_active": false
+    },
+    {
+      "organizations": 5,
+      "published_versions": 4,
+      "outcomes": [
+        "published",
+        "published",
+        "published",
+        "published",
+        "rejected"
+      ],
+      "reason": "candidate regressed by 0.060 on the held-out benchmark (limit 0.02)",
+      "trimming_active": false
+    },
+    {
+      "organizations": 6,
+      "published_versions": 5,
+      "outcomes": [
+        "published",
+        "published",
+        "published",
+        "published",
+        "published"
+      ],
+      "reason": "published",
+      "trimming_active": false
+    }
+  ]
+}

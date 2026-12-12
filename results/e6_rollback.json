@@ -1,0 +1,73 @@
+{
+  "experiment": "E6",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "applied_before": [
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "rollback": {
+    "sector": "healthcare",
+    "version": 5,
+    "reissued": 2
+  },
+  "applied_after_sync": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "reissued_weights_identical": true,
+  "next_round": {
+    "outcome": "published",
+    "version": 6
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source": "round:1",
+      "current": false
+    },
+    {
+      "version": 2,
+      "source": "round:1",
+      "current": false
+    },
+    {
+      "version": 3,
+      "source": "round:1",
+      "current": false
+    },
+    {
+      "version": 4,
+      "source": "round:1",
+      "current": false
+    },
+    {
+      "version": 5,
+      "source": "rollback:v2",
+      "current": false
+    },
+    {
+      "version": 6,
+      "source": "round:1",
+      "current": true
+    }
+  ]
+}

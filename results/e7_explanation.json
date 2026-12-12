@@ -1,0 +1,124 @@
+{
+  "experiment": "E7",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "organization": "Lakeshore Family Clinic",
+  "incident": {
+    "ref": "INC-2026-50011",
+    "threat_type": "ransomware",
+    "severity": "critical",
+    "clinical_impact": "degraded",
+    "context_signals": {
+      "encryption_observed": true,
+      "clinical_impact": true
+    },
+    "attack_techniques": [
+      "T1133"
+    ],
+    "affected_assets": [
+      {
+        "asset_id": "AST-001",
+        "kind": "cloud_ehr",
+        "criticality": "critical",
+        "is_phi_bearing": true
+      },
+      {
+        "asset_id": "AST-006",
+        "kind": "firewall_router",
+        "criticality": "important",
+        "is_phi_bearing": false
+      },
+      {
+        "asset_id": "AST-002",
+        "kind": "front_desk_pc",
+        "criticality": "important",
+        "is_phi_bearing": true
+      }
+    ],
+    "narrative": "Staff could not open documents on the cloud ehr; a note demanding payment was found. Clinical staff moved to downtime procedures. Network segment disconnected."
+  },
+  "label": 1,
+  "federated": {
+    "probability": 0.8341,
+    "model_version": 11,
+    "top_factors": [
+      {
+        "feature": "encryption_observed",
+        "value": 1.0,
+        "contribution": 1.0103,
+        "direction": "increases"
+      },
+      {
+        "feature": "clinical_impact",
+        "value": 1.0,
+        "contribution": 0.392,
+        "direction": "increases"
+      },
+      {
+        "feature": "exfiltration_signal",
+        "value": 0.0,
+        "contribution": -0.2796,
+        "direction": "reduces"
+      },
+      {
+        "feature": "email_vector",
+        "value": 0.0,
+        "contribution": 0.2532,
+        "direction": "increases"
+      },
+      {
+        "feature": "asset_criticality",
+        "value": 0.75,
+        "contribution": 0.173,
+        "direction": "increases"
+      }
+    ]
+  },
+  "local_only": {
+    "probability": 0.6955,
+    "top_factors": [
+      {
+        "feature": "weekend",
+        "value": 1.0,
+        "contribution": 0.3092,
+        "direction": "increases"
+      },
+      {
+        "feature": "reporter_is_technical",
+        "value": 0.0,
+        "contribution": -0.2299,
+        "direction": "reduces"
+      },
+      {
+        "feature": "asset_criticality",
+        "value": 0.75,
+        "contribution": 0.2007,
+        "direction": "increases"
+      },
+      {
+        "feature": "indicator_max_confidence",
+        "value": 0.0,
+        "contribution": 0.1979,
+        "direction": "increases"
+      },
+      {
+        "feature": "credential_event",
+        "value": 0.0,
+        "contribution": -0.1591,
+        "direction": "reduces"
+      }
+    ]
+  }
+}

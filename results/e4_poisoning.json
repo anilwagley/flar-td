@@ -1,0 +1,608 @@
+{
+  "experiment": "E4",
+  "flar_td_version": "1.0.0",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "rounds": 20,
+  "note": "'none' includes the attacker organization as an honest participant.",
+  "scenarios": [
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "none",
+      "claimed_samples": null,
+      "macro": {
+        "recall": {
+          "mean": 0.5114,
+          "std": 0.1127,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6235,
+          "std": 0.1326,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5338,
+          "std": 0.0256,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7389,
+          "std": 0.0506,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7342,
+          "std": 0.014,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9739,
+          "std": 0.0406,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "scaled_sign_flip",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5386,
+          "std": 0.1236,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5751,
+          "std": 0.1386,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5244,
+          "std": 0.0247,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7149,
+          "std": 0.0592,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7268,
+          "std": 0.016,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.98,
+          "std": 0.0546,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 12.7,
+        "std": 1.9465,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "scaled_sign_flip",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.4862,
+          "std": 0.1395,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5624,
+          "std": 0.2502,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.4615,
+          "std": 0.0945,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6356,
+          "std": 0.2007,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.6292,
+          "std": 0.1732,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.7863,
+          "std": 0.2713,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 12.6,
+        "std": 2.1705,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "sign_flip",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5463,
+          "std": 0.1189,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5776,
+          "std": 0.141,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5305,
+          "std": 0.026,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7162,
+          "std": 0.0618,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7324,
+          "std": 0.0152,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9772,
+          "std": 0.0534,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "sign_flip",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.5608,
+          "std": 0.1654,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5192,
+          "std": 0.1289,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5047,
+          "std": 0.0282,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6695,
+          "std": 0.1314,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7032,
+          "std": 0.0221,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.974,
+          "std": 0.0351,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "suppress_ransomware",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5486,
+          "std": 0.1152,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5737,
+          "std": 0.1294,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5328,
+          "std": 0.0247,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.719,
+          "std": 0.0507,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7331,
+          "std": 0.0117,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9739,
+          "std": 0.0598,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "6 participants (no trimming)",
+      "attack": "suppress_ransomware",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.6934,
+          "std": 0.1377,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.4222,
+          "std": 0.0679,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5078,
+          "std": 0.0255,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.5979,
+          "std": 0.1054,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7052,
+          "std": 0.0281,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9426,
+          "std": 0.0583,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "none",
+      "claimed_samples": null,
+      "macro": {
+        "recall": {
+          "mean": 0.5097,
+          "std": 0.1121,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6064,
+          "std": 0.1137,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5289,
+          "std": 0.025,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7276,
+          "std": 0.0626,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7283,
+          "std": 0.0126,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9782,
+          "std": 0.03,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "scaled_sign_flip",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5454,
+          "std": 0.169,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5837,
+          "std": 0.1346,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5255,
+          "std": 0.0313,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7008,
+          "std": 0.1176,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7283,
+          "std": 0.01,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9881,
+          "std": 0.0259,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 14.9,
+        "std": 2.2828,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "scaled_sign_flip",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.5237,
+          "std": 0.1578,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6003,
+          "std": 0.1383,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5218,
+          "std": 0.0276,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7087,
+          "std": 0.1094,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7255,
+          "std": 0.0096,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.984,
+          "std": 0.031,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 15.2,
+        "std": 2.201,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "sign_flip",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5206,
+          "std": 0.1821,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.6058,
+          "std": 0.1507,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5141,
+          "std": 0.0366,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.7013,
+          "std": 0.1263,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.725,
+          "std": 0.0098,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9758,
+          "std": 0.0375,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "sign_flip",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.5407,
+          "std": 0.1897,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5725,
+          "std": 0.1723,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5014,
+          "std": 0.0352,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6776,
+          "std": 0.1179,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7138,
+          "std": 0.0117,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9612,
+          "std": 0.0726,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "suppress_ransomware",
+      "claimed_samples": 40,
+      "macro": {
+        "recall": {
+          "mean": 0.5677,
+          "std": 0.1723,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5608,
+          "std": 0.1412,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5227,
+          "std": 0.0281,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6836,
+          "std": 0.1228,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7277,
+          "std": 0.0108,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9856,
+          "std": 0.0205,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "cohort": "10 participants (trimming active)",
+      "attack": "suppress_ransomware",
+      "claimed_samples": 500,
+      "macro": {
+        "recall": {
+          "mean": 0.6259,
+          "std": 0.1535,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5139,
+          "std": 0.1184,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.5334,
+          "std": 0.0237,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.6652,
+          "std": 0.1049,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.7247,
+          "std": 0.0176,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.9917,
+          "std": 0.0113,
+          "n": 10
+        }
+      },
+      "attacker_screened_rounds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      }
+    }
+  ]
+}
