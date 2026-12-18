@@ -18,7 +18,7 @@
   "organizations": [
     {
       "slug": "cedar-valley-health",
-      "name": "Cedar Valley Health System",
+      "name": "Test One Health System",
       "provider_type": "hospital_system",
       "sector": "healthcare",
       "records": 460,
@@ -45,7 +45,7 @@
     },
     {
       "slug": "riverbend-community",
-      "name": "Riverbend Community Hospital",
+      "name": "Test Two Community Hospital",
       "provider_type": "hospital",
       "sector": "healthcare",
       "records": 177,
@@ -72,7 +72,7 @@
     },
     {
       "slug": "pine-hollow-cah",
-      "name": "Pine Hollow Critical Access Hospital",
+      "name": "Test Three Critical Access Hospital",
       "provider_type": "critical_access_hospital",
       "sector": "healthcare",
       "records": 66,
@@ -98,7 +98,7 @@
     },
     {
       "slug": "mesa-ridge-clinic",
-      "name": "Mesa Ridge Rural Health Clinic",
+      "name": "Test Four Rural Health Clinic",
       "provider_type": "rural_clinic",
       "sector": "healthcare",
       "records": 38,
@@ -123,7 +123,7 @@
     },
     {
       "slug": "lakeshore-family",
-      "name": "Lakeshore Family Clinic",
+      "name": "Test Five Family Clinic",
       "provider_type": "rural_clinic",
       "sector": "healthcare",
       "records": 31,
@@ -148,7 +148,7 @@
     },
     {
       "slug": "willow-creek-medical",
-      "name": "Willow Creek Medical Center",
+      "name": "Test Six Medical Center",
       "provider_type": "hospital",
       "sector": "healthcare",
       "records": 150,
@@ -175,7 +175,7 @@
     },
     {
       "slug": "sandhill-regional",
-      "name": "Sandhill Regional Hospital",
+      "name": "Test Seven Regional Hospital",
       "provider_type": "critical_access_hospital",
       "sector": "healthcare",
       "records": 59,
@@ -202,7 +202,7 @@
     },
     {
       "slug": "granite-falls-practice",
-      "name": "Granite Falls Family Practice",
+      "name": "Test Eight Family Practice",
       "provider_type": "rural_clinic",
       "sector": "healthcare",
       "records": 33,
@@ -227,7 +227,7 @@
     },
     {
       "slug": "blue-spruce-clinic",
-      "name": "Blue Spruce Community Clinic",
+      "name": "Test Nine Community Clinic",
       "provider_type": "rural_clinic",
       "sector": "healthcare",
       "records": 28,
@@ -251,7 +251,7 @@
     },
     {
       "slug": "copper-basin-health",
-      "name": "Copper Basin Health Center",
+      "name": "Test Ten Health Center",
       "provider_type": "rural_clinic",
       "sector": "healthcare",
       "records": 43,

@@ -14,7 +14,7 @@
     2035
   ],
   "rounds": 20,
-  "organization": "Lakeshore Family Clinic",
+  "organization": "Test Five Family Clinic",
   "incident": {
     "ref": "INC-2026-50011",
     "threat_type": "ransomware",
