@@ -26,8 +26,9 @@ SHORT = {
     "mesa-ridge-clinic": "Rural clinic A (36)",
     "lakeshore-family": "Rural clinic B (29)",
 }
-METHODS = [("always_serious", "Always serious"), ("local_only", "Local only"), ("flar_td", "FLAR-TD ($z=0.35$)"),
-           ("flar_td_no_noise", "FLAR-TD, no noise"), ("pooled", "Pooled (not deployable)")]
+# Short headers keep the tables at the text width; each table's caption explains them.
+METHODS = [("always_serious", "Always serious"), ("local_only", "Local only"), ("flar_td", "FLAR-TD"),
+           ("flar_td_no_noise", "No noise"), ("pooled", "Pooled")]
 
 
 def _ms(cell: dict[str, Any], digits: int = 3) -> str:
@@ -55,23 +56,28 @@ def _load(results: Path, name: str) -> dict[str, Any]:
     return json.loads((results / f"{name}.json").read_text(encoding="utf-8"))
 
 
+TYPE_SHORT = {"hospital_system": "health system", "hospital": "hospital",
+              "critical_access_hospital": "critical access", "rural_clinic": "rural clinic"}
+
+
 def table_data(d: dict[str, Any]) -> str:
-    lines = [r"\begin{tabular}{lllrrrrr}", r"\toprule",
-             r"Organization & Type & Resolved & Serious & Rate & False pos. & Open & Exercises \\",
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r"Organization & Type & Resolved & Serious & Rate & False pos. & Open & Exerc. \\",
              r"\midrule"]
     for o in d["organizations"]:
-        lines.append(f"{o['name']} & {o['provider_type'].replace('_', ' ')} & {o['resolved']} & "
+        lines.append(f"{o['name']} & {TYPE_SHORT[o['provider_type']]} & {o['resolved']} & "
                      f"{o['serious']} & {o['serious_rate']:.2f} & {o['false_positive']} & {o['open']} & "
                      f"{o['exercises']} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
 
 
-def table_e1(e1: dict[str, Any], metric: str) -> str:
-    lines = [r"\begin{tabular}{l" + "c" * len(METHODS) + "}", r"\toprule",
-             "Organization & " + " & ".join(label for _, label in METHODS) + r" \\", r"\midrule"]
+def table_e1(e1: dict[str, Any], metric: str, *, skip: tuple[str, ...] = ()) -> str:
+    methods = [(m, label) for m, label in METHODS if m not in skip]
+    lines = [r"\begin{tabular}{l" + "c" * len(methods) + "}", r"\toprule",
+             "Organization & " + " & ".join(label for _, label in methods) + r" \\", r"\midrule"]
     for slug, label in [*SHORT.items(), ("macro", r"\textit{Macro average}")]:
-        cells = [_ms(e1["methods"][m][slug][metric]) for m, _ in METHODS]
+        cells = [_ms(e1["methods"][m][slug][metric]) for m, _ in methods]
         if slug == "macro":
             lines.append(r"\midrule")
         lines.append(f"{label} & " + " & ".join(cells) + r" \\")
@@ -101,20 +107,23 @@ def table_e3(e3: dict[str, Any]) -> str:
             lines.append(r"\midrule")
         name = label.replace("(430)", "(4000)")
         lines.append(f"{name} & " + " & ".join(_ms(e3["methods"][m][slug]["f1"]) for m, _ in methods) + r" \\")
+    lines.append(r"\textit{Macro recall} & " + " & ".join(_ms(e3["methods"][m]["macro"]["recall"])
+                                                          for m, _ in methods) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
 
 
-COHORTS = {"6 participants (no trimming)": ("Six", "6 participants"),
-           "10 participants (trimming active)": ("Ten", "10 participants"),
-           "10 participants (trimming off)": ("TenNoTrim", "10, trimming off")}
+COHORTS = {"6 participants (no trimming)": ("Six", "6"),
+           "10 participants (trimming active)": ("Ten", "10"),
+           "10 participants (trimming off)": ("TenNoTrim", "10, no trim"),
+           "6 participants (median)": ("SixMedian", "6, median")}
 
 
 def table_e4(e4: dict[str, Any]) -> str:
     names = {"none": "No attack", "scaled_sign_flip": r"Sign flip $\times 10$",
-             "sign_flip": "Sign flip within $C$", "suppress_ransomware": "Suppress encryption/exfiltration"}
-    lines = [r"\begin{tabular}{llrccc}", r"\toprule",
-             r"Cohort & Attack & Claimed $n$ & Macro F1 & Recall (enc./exf.) & Attempts screened \\",
+             "sign_flip": "Sign flip", "suppress_ransomware": "Suppression"}
+    lines = [r"\begin{tabular}{llrccr}", r"\toprule",
+             r"Cohort & Attack & Claim & Macro F1 & Enc./exf. recall & Screened \\",
              r"\midrule"]
     previous = None
     for s in e4["scenarios"]:
@@ -199,7 +208,7 @@ def numbers(results: Path) -> str:
     out.append(_macro("resLambdaGridMax", max(sweep, key=float)))
 
     rows = {r["noise_multiplier"]: r for r in e2["rows"]}
-    out.append(_macro("resEpsDefaultPerRelease", _num(rows[0.35]["epsilon_per_release_coordinator"])))
+    out.append(_macro("resEpsDefaultPerRelease", _num(rows[0.35]["epsilon_per_release_coordinator"], 0)))
     out.append(_macro("resEpsDefaultTotal", _num(rows[0.35]["epsilon_coordinator"], 0)))
     out.append(_macro("resRounds", str(e2["rounds"])))
     words = {1.0: "One", 2.0: "Two", 4.0: "Four", 8.0: "Eight", 16.0: "Sixteen"}
@@ -219,7 +228,9 @@ def numbers(results: Path) -> str:
     out.append(_macro("resFZSixteenNoGate", f"{off['macro']['f1']['mean']:.3f}"))
     out.append(_macro("resFlaggedPctZSixteenNoGate", f"{100 * off['flagged_share']['mean']:.0f}"))
 
-    e3 = _load(results, "e3_cap")["methods"]
+    e3_all = _load(results, "e3_cap")
+    out.append(_macro("resEnlargedSharePct", f"{100 * e3_all['enlarged_share']:.0f}"))
+    e3 = e3_all["methods"]
     for key, method in (("Capped", "cap_500"), ("Uncapped", "uncapped"), ("CapLocal", "local_only")):
         out.append(_macro(f"res{key}MacroF", f"{e3[method]['macro']['f1']['mean']:.3f}"))
         out.append(_macro(f"res{key}MacroRecall", f"{e3[method]['macro']['recall']['mean']:.3f}"))
@@ -278,7 +289,7 @@ def export(results: Path, to: Path) -> None:
         "data_summary": table_data(_load(results, "data_summary")),
         "e1_f1": table_e1(_load(results, "e1_utility"), "f1"),
         "e1_recall": table_e1(_load(results, "e1_utility"), "recall"),
-        "e1_auc": table_e1(_load(results, "e1_utility"), "auc"),
+        "e1_auc": table_e1(_load(results, "e1_utility"), "auc", skip=("always_serious",)),
         "e2_privacy_utility": table_e2(_load(results, "e2_privacy_utility")),
         "e3_cap": table_e3(_load(results, "e3_cap")),
         "e4_poisoning": table_e4(_load(results, "e4_poisoning")),

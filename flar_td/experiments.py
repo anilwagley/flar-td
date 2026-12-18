@@ -3,7 +3,8 @@
     E1  utility: local-only vs FLAR-TD vs FLAR-TD without noise vs pooled data
     E2  privacy/utility: noise multiplier sweep, with the accountant's epsilon
     E3  contributor weight cap: one very large organization
-    E4  poisoning: three attacks; cohorts of 6 (no trimming), 10 (trimming) and 10 (trimming off)
+    E4  poisoning: three attacks; cohorts of 6 (no trimming), 10 (trimming), 10 (trimming off)
+        and 6 with an unweighted median
     E5  minimum cohort: 3 to 6 organizations
     E6  rollback and propagation
     E7  explanation of one incident, local-only vs federated model
@@ -34,7 +35,7 @@ import numpy as np
 
 from flar_td import __version__, privacy, records, simulation, synth
 from flar_td.config import FlarConfig
-from flar_td.core import FLARClient, clip_by_norm
+from flar_td.core import FLARAggregator, FLARClient, ModelUpdate, clip_by_norm
 from flar_td.detector import FEATURE_NAMES, N_FEATURES, ThreatDetector, TrainingConfig
 from flar_td.participant import Participant
 
@@ -186,6 +187,7 @@ def federated(
     extra: Sequence[synth.Profile] = (),
     gate: bool = True,
     track: bool = True,
+    median: bool = False,
 ) -> dict[str, Any]:
     """Run FLAR-TD; evaluate the current global model on each honest
     organization's held-out set after every round."""
@@ -195,6 +197,11 @@ def federated(
         recs[p.slug] = synth.generate(p, seed=world.seed)
     fed = simulation.build(profiles, config=config, seed=world.seed, records=recs,
                            participant_factory=participant_factory, gate=gate)
+    if median:
+        old = fed.coordinator.aggregator
+        fed.coordinator.aggregator = MedianAggregator(
+            min_contributors=old.min_contributors, contributor_cap=old.contributor_cap,
+            trim_fraction=old.trim_fraction, max_regression=old.max_regression)
     curve = []
     outcomes = []
     for _ in range(rounds):
@@ -217,6 +224,17 @@ def federated(
         "weights": final_w,
         "federation": fed,
     }
+
+
+class MedianAggregator(FLARAggregator):
+    """Unweighted coordinate-wise median (Yin et al. 2018), for comparison in E4.
+
+    It ignores sample counts, so an inflated claim buys an attacker nothing. The
+    price is that every participant counts equally, whatever its size.
+    """
+
+    def aggregate(self, accepted: Sequence[ModelUpdate], current: np.ndarray) -> np.ndarray:
+        return current + np.median(np.vstack([u.delta for u in accepted]), axis=0)
 
 
 # ---------------------------------------------------------------------------
@@ -379,7 +397,9 @@ def e3_cap(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
         for name, cap in (("cap_500", 500), ("uncapped", 10**9)):
             out[name].append(federated(world, FlarConfig(contributor_weight_cap=cap), rounds,
                                        track=False)["final"])
+    others = sum(p.resolved for p in synth.CORE_PROFILES[1:])
     return {"description": f"{big} enlarged to 4000 resolved incidents.",
+            "enlarged_resolved": 4000, "enlarged_share": 4000 / (4000 + others),
             "methods": {m: _aggregate(v) for m, v in out.items()}}
 
 
@@ -391,8 +411,11 @@ def e4_poisoning(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
     cohorts = (("6 participants (no trimming)", synth.CORE_PROFILES, FlarConfig(), (40, 500)),
                ("10 participants (trimming active)", synth.ALL_PROFILES[:9], FlarConfig(), (40, 500)),
                ("10 participants (trimming off)", synth.ALL_PROFILES[:9],
-                FlarConfig(trim_fraction=0.0), (500,)))
+                FlarConfig(trim_fraction=0.0), (500,)),
+               # Unweighted median at six participants: removes the sample-count lever.
+               ("6 participants (median)", synth.CORE_PROFILES, FlarConfig(), (500,)))
     for cohort_name, honest, config, claims in cohorts:
+        median = cohort_name.endswith("(median)")
         for kind in ("none", "scaled_sign_flip", "sign_flip", "suppress_ransomware"):
             for claimed in ((None,) if kind == "none" else claims):
                 finals = []
@@ -401,10 +424,10 @@ def e4_poisoning(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
                     world = World(honest, seed)
                     if kind == "none":
                         run = federated(world, config, rounds, track=False,
-                                        extra=[_ATTACKER_PROFILE])
+                                        extra=[_ATTACKER_PROFILE], median=median)
                     else:
                         run = federated(world, config, rounds, track=False,
-                                        extra=[_ATTACKER_PROFILE],
+                                        extra=[_ATTACKER_PROFILE], median=median,
                                         participant_factory=attacker(kind, claimed))
                     finals.append(run["final"])
                     log = run["federation"].coordinator.store.round_log()

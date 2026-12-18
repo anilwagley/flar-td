@@ -15,6 +15,8 @@
   ],
   "rounds": 20,
   "description": "cedar-valley-health enlarged to 4000 resolved incidents.",
+  "enlarged_resolved": 4000,
+  "enlarged_share": 0.9319664492078286,
   "methods": {
     "cap_500": {
       "cedar-valley-health": {

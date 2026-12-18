@@ -155,12 +155,20 @@ def fig_utility(results: Path, out: Path) -> None:
             xs = [j + (i - 1.5) * width for j in range(len(orgs))]
             ax.bar(xs, vals, width=width * 0.9, color=METHOD_COLORS[m], label=METHOD_LABELS[m],
                    yerr=errs, error_kw={"elinewidth": 0.6, "capsize": 1.5, "ecolor": MUTED})
+        if metric == "f1":
+            # The text compares F1 with calling every incident serious; mark that level for
+            # each organization. (Its recall is trivially 1, so the recall panel has no marker.)
+            for j, o in enumerate(orgs):
+                level = e1["methods"]["always_serious"][o]["f1"]["mean"]
+                ax.hlines(level, j - 2 * width, j + 2 * width, colors=METHOD_COLORS["always_serious"],
+                          linestyles=(0, (1, 1.5)), linewidth=1.5, zorder=4,
+                          label=METHOD_LABELS["always_serious"] if j == 0 else None)
         ax.set_xticks(range(len(orgs)), [STACKED[o] for o in orgs], fontsize=6.6)
         ax.set_title(f"Held-out {title}", fontsize=9, color=TEXT, loc="left")
         ax.set_ylim(0, 1)
     axes[0].set_ylabel("Mean over seeds (bars: ±1 SD)")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.2), fontsize=7.5)
+    fig.legend(handles, labels, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.2), fontsize=7.5)
     _save(fig, out, "fig_e1_utility")
 
 
@@ -235,7 +243,7 @@ def fig_poisoning(results: Path, out: Path) -> None:
         return
     # The trimming-off arm is reported in the table; the figure keeps the two main cohorts.
     cohorts = [c for c in dict.fromkeys(s["cohort"] for s in e4["scenarios"])
-               if "trimming off" not in c]
+               if "trimming off" not in c and "(median)" not in c]
     attacks = ["scaled_sign_flip", "sign_flip", "suppress_ransomware"]
     names = {"scaled_sign_flip": "Sign flip ×10", "sign_flip": "Sign flip\nwithin\nclip norm",
              "suppress_ransomware": "Suppress\nencryption,\nexfiltration"}

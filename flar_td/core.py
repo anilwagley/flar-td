@@ -388,12 +388,7 @@ class FLARAggregator:
                 rejected_contributors=rejected,
             )
 
-        candidate_weights = weighted_federated_average(
-            accepted,
-            current.weights,
-            contributor_cap=self.contributor_cap,
-            trim_fraction=self.trim_fraction,
-        )
+        candidate_weights = self.aggregate(accepted, current.weights)
 
         metrics: dict[str, float] = {}
         if benchmark is not None and model_factory is not None:
@@ -433,6 +428,19 @@ class FLARAggregator:
             contributor_count=len(accepted),
             model=model,
             rejected_contributors=rejected,
+        )
+
+    def aggregate(self, accepted: Sequence[ModelUpdate], current: np.ndarray) -> np.ndarray:
+        """The aggregation rule: capped weights and a coordinate-wise trimmed mean.
+
+        A separate method so an experiment can compare another rule without
+        changing screening, the minimum cohort or the gate.
+        """
+        return weighted_federated_average(
+            accepted,
+            current,
+            contributor_cap=self.contributor_cap,
+            trim_fraction=self.trim_fraction,
         )
 
     @staticmethod
