@@ -19,11 +19,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 TEXT = "#191919"
 MUTED = "#666666"
 GRID = "#e6e6e6"
+# Moonrise3 (Wes Anderson palette, karthik/wesanderson): #85D4E3 #F4B5BD #9C964A #CDC08C #FAD77B.
+# Its hues are kept, but deepened in OKLCH for marks on white paper: as published, four of the
+# five are too light for a line on white, and the khaki and yellow are indistinguishable.
+# The four series below pass lightness, chroma, colour-vision-deficiency and normal-vision
+# separation checks; the rose and the gold are below 3:1 against white, so every figure keeps a
+# legend and the paper keeps tables of the same numbers.
 METHOD_COLORS = {
-    "flar_td": "#257de0",
-    "local_only": "#f47230",
-    "flar_td_no_noise": "#00b894",
-    "pooled": "#f2a600",
+    "flar_td": "#0b79a0",           # sky blue  (#85D4E3, deepened)
+    "local_only": "#e28597",        # rose      (#F4B5BD, deepened)
+    "flar_td_no_noise": "#857d28",  # olive     (#9C964A, deepened)
+    "pooled": "#e3a939",            # gold      (#FAD77B / #CDC08C, deepened)
     "always_serious": "#8c8c8c",
 }
 METHOD_LABELS = {
@@ -33,7 +39,9 @@ METHOD_LABELS = {
     "pooled": "Pooled data (not deployable)",
     "always_serious": "Always 'serious'",
 }
-SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+# Moonrise3 has three hue families (blue, pink, olive-to-yellow), so a fifth series needs a hue
+# it lacks: a russet in the same earthy register, used only by the five-group stacked bar.
+SERIES = ["#0b79a0", "#e28597", "#857d28", "#e3a939", "#833f27"]
 SHORT = {
     "cedar-valley-health": "Health system\n(430)",
     "riverbend-community": "Community hosp.\n(165)",
@@ -119,7 +127,7 @@ def fig_data(results: Path, out: Path) -> None:
     ax.legend(loc="upper center", bbox_to_anchor=(0.62, -0.22), ncol=3, fontsize=7)
 
     rates = [o["serious_rate"] for o in orgs]
-    ax2.barh(list(ys), rates, color="#257de0", height=0.62)
+    ax2.barh(list(ys), rates, color=METHOD_COLORS["flar_td"], height=0.62)
     for y, o in zip(ys, orgs, strict=True):
         ax2.text(o["serious_rate"] + 0.01, y, f"{o['serious']}/{o['resolved']}", va="center",
                  fontsize=7, color=TEXT)
@@ -174,7 +182,7 @@ def fig_curve(results: Path, out: Path) -> None:
         ax.axhline(value, color=METHOD_COLORS[m], linewidth=1.2, linestyle=(0, (4, 3)))
         ax.text(len(mean) + 0.3, value, METHOD_LABELS[m].split(" (")[0], va="center", fontsize=7,
                 color=TEXT)
-    ax.set_xlabel("Round")
+    ax.set_xlabel("Attempt")
     ax.set_ylabel("Macro F1, held-out")
     ax.set_xlim(1, len(mean))
     ax.legend(loc="lower right", fontsize=7)
@@ -194,13 +202,15 @@ def fig_tradeoff(results: Path, out: Path) -> None:
         es = [r["macro"][metric]["std"] for r in rows]
         ax.errorbar(xs, ys, yerr=es, color=METHOD_COLORS["flar_td"], marker="o", markersize=4,
                     linewidth=2, elinewidth=0.6, capsize=1.5)
-        for x, y, r in zip(xs, ys, rows, strict=True):
-            right_edge = r["noise_multiplier"] == rows[0]["noise_multiplier"]
-            ax.annotate(f"z={r['noise_multiplier']:g}", (x, y), textcoords="offset points",
-                        xytext=(-6, -11) if right_edge else (4, 5), ha="right" if right_edge else "left",
-                        fontsize=6.5, color=MUTED)
         ax.set_xscale("log")
-        ax.set_xlabel(f"ε after {e2['rounds']} rounds, coordinator view (δ = 1e-5)")
+        # Name each point's noise multiplier on a top axis rather than beside the point: the
+        # points sit close together and their error bars are tall, so inline labels collide.
+        top = ax.secondary_xaxis("top")
+        top.set_xticks(xs, [f"{r['noise_multiplier']:g}" for r in rows], fontsize=6.5, color=MUTED)
+        top.minorticks_off()
+        top.tick_params(length=2, color=GRID)
+        top.set_xlabel("noise multiplier z", fontsize=7, color=MUTED, labelpad=2)
+        ax.set_xlabel(f"coordinator-view ε after {e2['rounds']} releases")
         ax.set_ylabel(label)
         ax.grid(axis="x", color=GRID)
         no_noise = next(r for r in e2["rows"] if r["noise_multiplier"] == 0)
@@ -212,8 +222,10 @@ def fig_tradeoff(results: Path, out: Path) -> None:
                        label="Local only")
             trivial = e1["methods"]["always_serious"]["macro"][metric]["mean"]
             ax.axhline(trivial, color=METHOD_COLORS["always_serious"], linestyle=(0, (1, 2)), linewidth=1.2,
-                       label="Always 'serious'" if metric == "f1" else "Chance (always 'serious')")
-        ax.legend(loc="lower right", fontsize=6.3)
+                       label="Always 'serious' (chance-level AUC)")
+    # One shared legend below both panels: inside an axis it covers the tall error bars.
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.17), fontsize=7)
     _save(fig, out, "fig_e2_privacy_utility")
 
 
@@ -221,10 +233,12 @@ def fig_poisoning(results: Path, out: Path) -> None:
     e4 = _load(results, "e4_poisoning")
     if not e4:
         return
-    cohorts = list(dict.fromkeys(s["cohort"] for s in e4["scenarios"]))
+    # The trimming-off arm is reported in the table; the figure keeps the two main cohorts.
+    cohorts = [c for c in dict.fromkeys(s["cohort"] for s in e4["scenarios"])
+               if "trimming off" not in c]
     attacks = ["scaled_sign_flip", "sign_flip", "suppress_ransomware"]
-    names = {"scaled_sign_flip": "Sign flip ×10", "sign_flip": "Sign flip\n(within clip norm)",
-             "suppress_ransomware": "Suppress encryption\nand exfiltration"}
+    names = {"scaled_sign_flip": "Sign flip ×10", "sign_flip": "Sign flip\nwithin\nclip norm",
+             "suppress_ransomware": "Suppress\nencryption,\nexfiltration"}
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
     for ax, cohort in zip(axes, cohorts, strict=True):
         base = next(s for s in e4["scenarios"] if s["cohort"] == cohort and s["attack"] == "none")
@@ -236,7 +250,7 @@ def fig_poisoning(results: Path, out: Path) -> None:
                 vals.append(s["macro"]["recall_enc_exf"]["mean"])
                 errs.append(s["macro"]["recall_enc_exf"]["std"])
             xs = [j + (i - 0.5) * 0.36 for j in range(len(attacks))]
-            ax.bar(xs, vals, width=0.32, color=(METHOD_COLORS["flar_td"], SERIES[4])[i], yerr=errs,
+            ax.bar(xs, vals, width=0.32, color=(SERIES[0], SERIES[1])[i], yerr=errs,
                    error_kw={"elinewidth": 0.6, "capsize": 1.5, "ecolor": MUTED},
                    label=f"attacker claims {claimed} samples")
         ref = base["macro"]["recall_enc_exf"]["mean"]
@@ -247,7 +261,7 @@ def fig_poisoning(results: Path, out: Path) -> None:
         ax.set_ylim(0, 1.05)
     axes[0].set_ylabel("Recall on serious incidents\nwith encryption or exfiltration")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=7.5)
+    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.2), fontsize=7.5)
     _save(fig, out, "fig_e4_poisoning")
 
 
@@ -257,7 +271,7 @@ def fig_cap(results: Path, out: Path) -> None:
         return
     orgs = list(SHORT)
     methods = [("local_only", METHOD_COLORS["local_only"], "Local only"),
-               ("uncapped", SERIES[4], "FLAR-TD, no weight cap"),
+               ("uncapped", SERIES[2], "FLAR-TD, no weight cap"),
                ("cap_500", METHOD_COLORS["flar_td"], "FLAR-TD, cap 500")]
     fig, ax = plt.subplots(figsize=(7.0, 2.3))
     for i, (m, color, label) in enumerate(methods):

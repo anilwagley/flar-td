@@ -15,9 +15,17 @@
   ],
   "rounds": 20,
   "delta": 1e-05,
+  "sample_counts": {
+    "cedar-valley-health": 430,
+    "riverbend-community": 165,
+    "pine-hollow-cah": 62,
+    "mesa-ridge-clinic": 36,
+    "lakeshore-family": 29
+  },
   "rows": [
     {
       "noise_multiplier": 0.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.5886,
@@ -50,6 +58,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.3272,
+        "std": 0.0637,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 20.0,
@@ -63,10 +76,18 @@
       },
       "epsilon_coordinator": "inf",
       "epsilon_published_equal_weights": "inf",
+      "epsilon_published_by_org": {
+        "cedar-valley-health": "inf",
+        "riverbend-community": "inf",
+        "pine-hollow-cah": "inf",
+        "mesa-ridge-clinic": "inf",
+        "lakeshore-family": "inf"
+      },
       "epsilon_per_release_coordinator": "inf"
     },
     {
       "noise_multiplier": 0.35,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.5482,
@@ -99,6 +120,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.3069,
+        "std": 0.1215,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 8.7,
@@ -112,10 +138,18 @@
       },
       "epsilon_coordinator": 434.5956882717236,
       "epsilon_published_equal_weights": 113.19900754699357,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 376.24914028765227,
+        "riverbend-community": 78.44806182362453,
+        "pine-hollow-cah": 19.579348559115065,
+        "mesa-ridge-clinic": 9.81244415342076,
+        "lakeshore-family": 7.544022160601573
+      },
       "epsilon_per_release_coordinator": 39.952502797743094
     },
     {
       "noise_multiplier": 1.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.4843,
@@ -148,6 +182,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.3229,
+        "std": 0.2512,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 10.3,
@@ -161,10 +200,18 @@
       },
       "epsilon_coordinator": 77.33009057916195,
       "epsilon_published_equal_weights": 24.381610883113677,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 68.22854249122047,
+        "riverbend-community": 17.840253716452043,
+        "pine-hollow-cah": 5.346952264850717,
+        "mesa-ridge-clinic": 2.86016699695756,
+        "lakeshore-family": 2.241786085637669
+      },
       "epsilon_per_release_coordinator": 9.997256146434305
     },
     {
       "noise_multiplier": 2.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.5677,
@@ -197,6 +244,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.4877,
+        "std": 0.3049,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 13.0,
@@ -210,10 +262,18 @@
       },
       "epsilon_coordinator": 28.37347380325738,
       "epsilon_published_equal_weights": 9.997256146434305,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 25.35519865067425,
+        "riverbend-community": 7.504939501228269,
+        "pine-hollow-cah": 2.416105882799934,
+        "mesa-ridge-clinic": 1.3191464920310283,
+        "lakeshore-family": 1.039619824177383
+      },
       "epsilon_per_release_coordinator": 4.377178095681223
     },
     {
       "noise_multiplier": 4.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.7806,
@@ -246,6 +306,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.7693,
+        "std": 0.2883,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 14.8,
@@ -259,10 +324,18 @@
       },
       "epsilon_coordinator": 11.480022809172567,
       "epsilon_published_equal_weights": 4.377178095681223,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 10.361277617293641,
+        "riverbend-community": 3.3387347776200764,
+        "pine-hollow-cah": 1.1187214201090032,
+        "mesa-ridge-clinic": 0.6167290438505522,
+        "lakeshore-family": 0.4871358666015245
+      },
       "epsilon_per_release_coordinator": 1.993091404415118
     },
     {
       "noise_multiplier": 8.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.7635,
@@ -295,6 +368,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.7429,
+        "std": 0.2918,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 15.2,
@@ -308,10 +386,18 @@
       },
       "epsilon_coordinator": 4.983306405970708,
       "epsilon_published_equal_weights": 1.993091404415118,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 4.5267334307885365,
+        "riverbend-community": 1.5334865250253777,
+        "pine-hollow-cah": 0.5238804018262196,
+        "mesa-ridge-clinic": 0.2897322241382459,
+        "lakeshore-family": 0.228924164988933
+      },
       "epsilon_per_release_coordinator": 0.9263415039982292
     },
     {
       "noise_multiplier": 16.0,
+      "gate": true,
       "macro": {
         "recall": {
           "mean": 0.8385,
@@ -344,6 +430,11 @@
           "n": 10
         }
       },
+      "flagged_share": {
+        "mean": 0.8159,
+        "std": 0.225,
+        "n": 10
+      },
       "releases": 20,
       "published_versions": {
         "mean": 15.9,
@@ -357,6 +448,77 @@
       },
       "epsilon_coordinator": 2.258145363373751,
       "epsilon_published_equal_weights": 0.9263415039982292,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 2.0587012458239435,
+        "riverbend-community": 0.7156262071768333,
+        "pine-hollow-cah": 0.24617960479575143,
+        "mesa-ridge-clinic": 0.13605439860419363,
+        "lakeshore-family": 0.10740346830344455
+      },
+      "epsilon_per_release_coordinator": 0.43441638009049616
+    }
+  ],
+  "gate_off": [
+    {
+      "noise_multiplier": 16.0,
+      "gate": false,
+      "macro": {
+        "recall": {
+          "mean": 0.6139,
+          "std": 0.3219,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.361,
+          "std": 0.1294,
+          "n": 10
+        },
+        "f1": {
+          "mean": 0.3739,
+          "std": 0.0903,
+          "n": 10
+        },
+        "accuracy": {
+          "mean": 0.4592,
+          "std": 0.1714,
+          "n": 10
+        },
+        "auc": {
+          "mean": 0.5197,
+          "std": 0.0707,
+          "n": 10
+        },
+        "recall_enc_exf": {
+          "mean": 0.6279,
+          "std": 0.2884,
+          "n": 10
+        }
+      },
+      "flagged_share": {
+        "mean": 0.6076,
+        "std": 0.3547,
+        "n": 10
+      },
+      "releases": 20,
+      "published_versions": {
+        "mean": 20.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "rejected_attempts": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "epsilon_coordinator": 2.258145363373751,
+      "epsilon_published_equal_weights": 0.9263415039982292,
+      "epsilon_published_by_org": {
+        "cedar-valley-health": 2.0587012458239435,
+        "riverbend-community": 0.7156262071768333,
+        "pine-hollow-cah": 0.24617960479575143,
+        "mesa-ridge-clinic": 0.13605439860419363,
+        "lakeshore-family": 0.10740346830344455
+      },
       "epsilon_per_release_coordinator": 0.43441638009049616
     }
   ]

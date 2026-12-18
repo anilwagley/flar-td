@@ -15,6 +15,13 @@
   ],
   "rounds": 20,
   "delta": 1e-05,
+  "sample_counts": {
+    "cedar-valley-health": 430,
+    "riverbend-community": 165,
+    "pine-hollow-cah": 62,
+    "mesa-ridge-clinic": 36,
+    "lakeshore-family": 29
+  },
   "table": [
     {
       "noise_multiplier": 0.35,
@@ -25,7 +32,14 @@
       "coordinator_T20": 434.596,
       "published5_T20": 113.199,
       "coordinator_T50": 988.654,
-      "published5_T50": 239.435
+      "published5_T50": 239.435,
+      "published_T20_by_org": {
+        "cedar-valley-health": 376.249,
+        "riverbend-community": 78.448,
+        "pine-hollow-cah": 19.579,
+        "mesa-ridge-clinic": 9.812,
+        "lakeshore-family": 7.544
+      }
     },
     {
       "noise_multiplier": 1.0,
@@ -36,7 +50,14 @@
       "coordinator_T20": 77.33,
       "published5_T20": 24.382,
       "coordinator_T50": 159.441,
-      "published5_T50": 46.211
+      "published5_T50": 46.211,
+      "published_T20_by_org": {
+        "cedar-valley-health": 68.229,
+        "riverbend-community": 17.84,
+        "pine-hollow-cah": 5.347,
+        "mesa-ridge-clinic": 2.86,
+        "lakeshore-family": 2.242
+      }
     },
     {
       "noise_multiplier": 2.0,
@@ -47,7 +68,14 @@
       "coordinator_T20": 28.373,
       "published5_T20": 9.997,
       "coordinator_T50": 54.377,
-      "published5_T50": 17.857
+      "published5_T50": 17.857,
+      "published_T20_by_org": {
+        "cedar-valley-health": 25.355,
+        "riverbend-community": 7.505,
+        "pine-hollow-cah": 2.416,
+        "mesa-ridge-clinic": 1.319,
+        "lakeshore-family": 1.04
+      }
     },
     {
       "noise_multiplier": 4.0,
@@ -58,7 +86,14 @@
       "coordinator_T20": 11.48,
       "published5_T20": 4.377,
       "coordinator_T50": 20.676,
-      "published5_T50": 7.511
+      "published5_T50": 7.511,
+      "published_T20_by_org": {
+        "cedar-valley-health": 10.361,
+        "riverbend-community": 3.339,
+        "pine-hollow-cah": 1.119,
+        "mesa-ridge-clinic": 0.617,
+        "lakeshore-family": 0.487
+      }
     },
     {
       "noise_multiplier": 8.0,
@@ -69,7 +104,14 @@
       "coordinator_T20": 4.983,
       "published5_T20": 1.993,
       "coordinator_T50": 8.596,
-      "published5_T50": 3.341
+      "published5_T50": 3.341,
+      "published_T20_by_org": {
+        "cedar-valley-health": 4.527,
+        "riverbend-community": 1.533,
+        "pine-hollow-cah": 0.524,
+        "mesa-ridge-clinic": 0.29,
+        "lakeshore-family": 0.229
+      }
     },
     {
       "noise_multiplier": 16.0,
@@ -80,7 +122,14 @@
       "coordinator_T20": 2.258,
       "published5_T20": 0.926,
       "coordinator_T50": 3.797,
-      "published5_T50": 1.535
+      "published5_T50": 1.535,
+      "published_T20_by_org": {
+        "cedar-valley-health": 2.059,
+        "riverbend-community": 0.716,
+        "pine-hollow-cah": 0.246,
+        "mesa-ridge-clinic": 0.136,
+        "lakeshore-family": 0.107
+      }
     },
     {
       "noise_multiplier": 32.0,
@@ -91,7 +140,14 @@
       "coordinator_T20": 1.047,
       "published5_T20": 0.434,
       "coordinator_T50": 1.737,
-      "published5_T50": 0.716
+      "published5_T50": 0.716,
+      "published_T20_by_org": {
+        "cedar-valley-health": 0.956,
+        "riverbend-community": 0.336,
+        "pine-hollow-cah": 0.116,
+        "mesa-ridge-clinic": 0.064,
+        "lakeshore-family": 0.05
+      }
     }
   ],
   "noise_required_for_20_releases": {

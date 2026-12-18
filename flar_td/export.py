@@ -105,15 +105,20 @@ def table_e3(e3: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+COHORTS = {"6 participants (no trimming)": ("Six", "6 participants"),
+           "10 participants (trimming active)": ("Ten", "10 participants"),
+           "10 participants (trimming off)": ("TenNoTrim", "10, trimming off")}
+
+
 def table_e4(e4: dict[str, Any]) -> str:
     names = {"none": "No attack", "scaled_sign_flip": r"Sign flip $\times 10$",
              "sign_flip": "Sign flip within $C$", "suppress_ransomware": "Suppress encryption/exfiltration"}
     lines = [r"\begin{tabular}{llrccc}", r"\toprule",
-             r"Cohort & Attack & Claimed $n$ & Macro F1 & Recall (enc./exf.) & Rounds screened \\",
+             r"Cohort & Attack & Claimed $n$ & Macro F1 & Recall (enc./exf.) & Attempts screened \\",
              r"\midrule"]
     previous = None
     for s in e4["scenarios"]:
-        cohort = s["cohort"].split(" (")[0] if s["cohort"] != previous else ""
+        cohort = COHORTS[s["cohort"]][1] if s["cohort"] != previous else ""
         if s["cohort"] != previous and previous is not None:
             lines.append(r"\midrule")
         previous = s["cohort"]
@@ -127,7 +132,7 @@ def table_e4(e4: dict[str, Any]) -> str:
 
 def table_e5(e5: dict[str, Any]) -> str:
     lines = [r"\begin{tabular}{rrl}", r"\toprule",
-             r"Organizations & Versions published (5 rounds) & Coordinator's stated reason (last round) \\",
+             r"Organizations & Versions published (5 attempts) & Coordinator's stated reason (last attempt) \\",
              r"\midrule"]
     for r in e5["rows"]:
         lines.append(f"{r['organizations']} & {r['published_versions']} & \\texttt{{{r['reason']}}} \\\\")
@@ -136,13 +141,18 @@ def table_e5(e5: dict[str, Any]) -> str:
 
 
 def table_e9(e9: dict[str, Any]) -> str:
-    lines = [r"\begin{tabular}{rrrrrrrrr}", r"\toprule",
-             r" & \multicolumn{4}{c}{Coordinator view} & \multicolumn{4}{c}{Published-model view ($K=5$)} \\",
-             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}",
-             r"$z$ & $T=1$ & $T=10$ & $T=20$ & $T=50$ & $T=1$ & $T=10$ & $T=20$ & $T=50$ \\", r"\midrule"]
+    """Coordinator view over T releases, then the published-model view after 20
+    releases for each organization, using the reference federation's actual weights."""
+    orgs = list(e9["sample_counts"])
+    heads = " & ".join(f"$n={e9['sample_counts'][s]}$" for s in orgs)
+    lines = [r"\begin{tabular}{r" + "r" * 4 + "r" * len(orgs) + "}", r"\toprule",
+             r" & \multicolumn{4}{c}{Coordinator view} & "
+             rf"\multicolumn{{{len(orgs)}}}{{c}}{{Published-model view, $T=20$}} \\",
+             rf"\cmidrule(lr){{2-5}}\cmidrule(lr){{6-{5 + len(orgs)}}}",
+             r"$z$ & $T=1$ & $T=10$ & $T=20$ & $T=50$ & " + heads + r" \\", r"\midrule"]
     for row in e9["table"]:
         cells = [_num(row[f"coordinator_T{t}"], 2) for t in (1, 10, 20, 50)]
-        cells += [_num(row[f"published5_T{t}"], 2) for t in (1, 10, 20, 50)]
+        cells += [_num(row["published_T20_by_org"][s], 2) for s in orgs]
         lines.append(f"{row['noise_multiplier']:g} & " + " & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
@@ -170,6 +180,24 @@ def numbers(results: Path) -> str:
     out.append(_macro("resCurveFirst", f"{e1['curves']['flar_td']['mean'][0]:.3f}"))
     out.append(_macro("resCurveLast", f"{e1['curves']['flar_td']['mean'][-1]:.3f}"))
 
+    def clinic_mean(block: dict[str, Any], metric: str) -> float:
+        return (block["mesa-ridge-clinic"][metric]["mean"] + block["lakeshore-family"][metric]["mean"]) / 2
+
+    # Recall with both models flagging the same share (local-only's share at threshold 0.5).
+    mfr = e1["matched_flag_rate"]
+    for metric, mname in (("local_flagged", "LocalFlagged"), ("flar_flagged", "FlarFlagged"),
+                          ("local_recall", "LocalRecallMatched"), ("flar_recall_matched", "FlarRecallMatched")):
+        out.append(_macro(f"resClinic{mname}", f"{clinic_mean(mfr, metric):.3f}"))
+        out.append(_macro(f"resMacro{mname}", f"{mfr['macro'][metric]['mean']:.3f}"))
+    out.append(_macro("resClinicLocalFlaggedPct", f"{100 * clinic_mean(mfr, 'local_flagged'):.0f}"))
+    out.append(_macro("resClinicFlarFlaggedPct", f"{100 * clinic_mean(mfr, 'flar_flagged'):.0f}"))
+    # Local-only under stronger regularization: the best clinic AUC over the l2 grid.
+    sweep = e1["local_only_l2_sweep"]
+    best_l2 = max(sweep, key=lambda k: clinic_mean(sweep[k], "auc"))
+    out.append(_macro("resLocalTunedClinicAuc", f"{clinic_mean(sweep[best_l2], 'auc'):.3f}"))
+    out.append(_macro("resLocalTunedLambda", best_l2))
+    out.append(_macro("resLambdaGridMax", max(sweep, key=float)))
+
     rows = {r["noise_multiplier"]: r for r in e2["rows"]}
     out.append(_macro("resEpsDefaultPerRelease", _num(rows[0.35]["epsilon_per_release_coordinator"])))
     out.append(_macro("resEpsDefaultTotal", _num(rows[0.35]["epsilon_coordinator"], 0)))
@@ -181,8 +209,15 @@ def numbers(results: Path) -> str:
         out.append(_macro(f"resFZ{word}", f"{r['macro']['f1']['mean']:.3f}"))
         out.append(_macro(f"resRecallZ{word}", f"{r['macro']['recall']['mean']:.3f}"))
         out.append(_macro(f"resEpsZ{word}", _num(r["epsilon_coordinator"])))
-        out.append(_macro(f"resEpsPubZ{word}", _num(r["epsilon_published_equal_weights"])))
+        by_org = r["epsilon_published_by_org"]
+        out.append(_macro(f"resEpsPubBigZ{word}", _num(by_org["cedar-valley-health"])))
+        out.append(_macro(f"resEpsPubSmallZ{word}", _num(by_org["lakeshore-family"])))
         out.append(_macro(f"resPublishedZ{word}", f"{r['published_versions']['mean']:.1f}"))
+        out.append(_macro(f"resFlaggedPctZ{word}", f"{100 * r['flagged_share']['mean']:.0f}"))
+    off = e2["gate_off"][0]
+    out.append(_macro("resRecallZSixteenNoGate", f"{off['macro']['recall']['mean']:.3f}"))
+    out.append(_macro("resFZSixteenNoGate", f"{off['macro']['f1']['mean']:.3f}"))
+    out.append(_macro("resFlaggedPctZSixteenNoGate", f"{100 * off['flagged_share']['mean']:.0f}"))
 
     e3 = _load(results, "e3_cap")["methods"]
     for key, method in (("Capped", "cap_500"), ("Uncapped", "uncapped"), ("CapLocal", "local_only")):
@@ -194,12 +229,24 @@ def numbers(results: Path) -> str:
     e4 = _load(results, "e4_poisoning")["scenarios"]
     names = {"none": "None", "scaled_sign_flip": "Scaled", "sign_flip": "Flip", "suppress_ransomware": "Suppress"}
     for s in e4:
-        cohort = "Six" if s["cohort"].startswith("6") else "Ten"
+        cohort = COHORTS[s["cohort"]][0]
         claimed = {None: "", 40: "Honest", 500: "Inflated"}[s["claimed_samples"]]
         stem = f"resPoison{cohort}{names[s['attack']]}{claimed}"
         out.append(_macro(f"{stem}F", f"{s['macro']['f1']['mean']:.3f}"))
         out.append(_macro(f"{stem}Rec", f"{s['macro']['recall_enc_exf']['mean']:.3f}"))
         out.append(_macro(f"{stem}Screened", f"{s['attacker_screened_rounds']['mean']:.1f}"))
+
+    # The attacker's share of the total aggregation weight when it claims 500 samples,
+    # in the cohort of six (five honest) and of ten (nine honest). Inputs, not results.
+    data = _load(results, "data_summary")["organizations"]
+    for cohort, honest in (("Six", 5), ("Ten", 9)):
+        honest_weight = sum(min(o["resolved"], 500) for o in data[:honest])
+        out.append(_macro(f"resAttackerSharePct{cohort}", f"{100 * 500 / (500 + honest_weight):.0f}"))
+    # Published-model mu as a fraction of the coordinator view's 2/z: p_k / sqrt(sum_j p_j^2).
+    counts = list(e9["sample_counts"].values())
+    norm = math.sqrt(sum(c * c for c in counts))
+    out.append(_macro("resPubRatioBig", f"{max(counts) / norm:.2f}"))
+    out.append(_macro("resPubRatioSmall", f"{min(counts) / norm:.2f}"))
 
     e7 = _load(results, "e7_explanation")
     out.append(_macro("resExplainFedProb", f"{e7['federated']['probability']:.2f}"))

@@ -17,9 +17,9 @@
   "update_payload_bytes": 564,
   "update_values": 22,
   "model_payload_bytes": 1314,
-  "local_fit_ms_largest_org": 18.61,
+  "local_fit_ms_largest_org": 6.82,
   "largest_org_samples": 430,
-  "round_seconds_5_orgs_in_process": 0.0483,
+  "round_seconds_5_orgs_in_process": 0.0332,
   "machine": {
     "python": "3.12.10",
     "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel"
