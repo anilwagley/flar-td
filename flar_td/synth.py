@@ -155,20 +155,20 @@ class Profile:
 
 #: The five-organization federation used throughout the documentation.
 CORE_PROFILES: tuple[Profile, ...] = (
-    Profile("cedar-valley-health", "Cedar Valley Health System", "hospital_system", 430, -0.35, 0.22),
-    Profile("riverbend-community", "Riverbend Community Hospital", "hospital", 165, -0.10, 0.17),
-    Profile("pine-hollow-cah", "Pine Hollow Critical Access Hospital", "critical_access_hospital", 62, 0.15, 0.12),
-    Profile("mesa-ridge-clinic", "Mesa Ridge Rural Health Clinic", "rural_clinic", 36, 0.35, 0.10),
-    Profile("lakeshore-family", "Lakeshore Family Clinic", "rural_clinic", 29, 0.40, 0.09),
+    Profile("cedar-valley-health", "Test One Health System", "hospital_system", 430, -0.35, 0.22),
+    Profile("riverbend-community", "Test Two Community Hospital", "hospital", 165, -0.10, 0.17),
+    Profile("pine-hollow-cah", "Test Three Critical Access Hospital", "critical_access_hospital", 62, 0.15, 0.12),
+    Profile("mesa-ridge-clinic", "Test Four Rural Health Clinic", "rural_clinic", 36, 0.35, 0.10),
+    Profile("lakeshore-family", "Test Five Family Clinic", "rural_clinic", 29, 0.40, 0.09),
 )
 
 #: Further organizations, for experiments that need a larger cohort.
 EXTRA_PROFILES: tuple[Profile, ...] = (
-    Profile("willow-creek-medical", "Willow Creek Medical Center", "hospital", 140, -0.05, 0.16),
-    Profile("sandhill-regional", "Sandhill Regional Hospital", "critical_access_hospital", 55, 0.20, 0.12),
-    Profile("granite-falls-practice", "Granite Falls Family Practice", "rural_clinic", 31, 0.30, 0.10),
-    Profile("blue-spruce-clinic", "Blue Spruce Community Clinic", "rural_clinic", 26, 0.45, 0.08),
-    Profile("copper-basin-health", "Copper Basin Health Center", "rural_clinic", 40, 0.25, 0.10),
+    Profile("willow-creek-medical", "Test Six Medical Center", "hospital", 140, -0.05, 0.16),
+    Profile("sandhill-regional", "Test Seven Regional Hospital", "critical_access_hospital", 55, 0.20, 0.12),
+    Profile("granite-falls-practice", "Test Eight Family Practice", "rural_clinic", 31, 0.30, 0.10),
+    Profile("blue-spruce-clinic", "Test Nine Community Clinic", "rural_clinic", 26, 0.45, 0.08),
+    Profile("copper-basin-health", "Test Ten Health Center", "rural_clinic", 40, 0.25, 0.10),
 )
 
 ALL_PROFILES: tuple[Profile, ...] = CORE_PROFILES + EXTRA_PROFILES
