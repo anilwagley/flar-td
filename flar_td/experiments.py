@@ -3,7 +3,7 @@
     E1  utility: local-only vs FLAR-TD vs FLAR-TD without noise vs pooled data
     E2  privacy/utility: noise multiplier sweep, with the accountant's epsilon
     E3  contributor weight cap: one very large organization
-    E4  poisoning: three attacks, cohort of 6 (no trimming) and 10 (trimming)
+    E4  poisoning: three attacks; cohorts of 6 (no trimming), 10 (trimming) and 10 (trimming off)
     E5  minimum cohort: 3 to 6 organizations
     E6  rollback and propagation
     E7  explanation of one incident, local-only vs federated model
@@ -35,7 +35,7 @@ import numpy as np
 from flar_td import __version__, privacy, records, simulation, synth
 from flar_td.config import FlarConfig
 from flar_td.core import FLARClient, clip_by_norm
-from flar_td.detector import FEATURE_NAMES, N_FEATURES, ThreatDetector
+from flar_td.detector import FEATURE_NAMES, N_FEATURES, ThreatDetector, TrainingConfig
 from flar_td.participant import Participant
 
 EVAL_SIZE = 300
@@ -128,10 +128,35 @@ class World:
         return {slug: evaluate(weights, *self.eval[slug]) for slug in self.eval}
 
 
-def _fit(X: np.ndarray, y: np.ndarray) -> np.ndarray:
-    detector = ThreatDetector()
+def _fit(X: np.ndarray, y: np.ndarray, l2: float | None = None) -> np.ndarray:
+    detector = ThreatDetector() if l2 is None else ThreatDetector(TrainingConfig(l2=l2))
     detector.fit(X, y)
     return detector.get_weights()
+
+
+def flagged_share(weights: np.ndarray, X: np.ndarray) -> float:
+    """Share of incidents the model calls serious at the 0.5 threshold."""
+    detector = ThreatDetector()
+    detector.set_weights(weights)
+    return float(detector.predict(X).mean())
+
+
+def recall_at_share(weights: np.ndarray, X: np.ndarray, y: np.ndarray, share: float) -> float:
+    """Recall when the model flags its top ``share`` of incidents.
+
+    Recall at a fixed threshold mostly measures how much a model flags. Comparing
+    two models at the same flagged share measures how well each ranks the
+    serious incidents first, which is the question that matters for triage.
+    """
+    if (y == 1).sum() == 0:
+        return float("nan")
+    detector = ThreatDetector()
+    detector.set_weights(weights)
+    scores = detector.predict_proba(X)
+    if share <= 0:
+        return 0.0
+    threshold = np.quantile(scores, 1.0 - share)
+    return float(((scores >= threshold) & (y == 1)).sum() / (y == 1).sum())
 
 
 def always_serious(world: World) -> dict[str, dict[str, float]]:
@@ -258,11 +283,19 @@ def e1_utility(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
         "always_serious": [], "local_only": [], "flar_td": [], "flar_td_no_noise": [], "pooled": []}
     curves: dict[str, list[list[float]]] = {"flar_td": [], "flar_td_no_noise": []}
     published, rejected = [], []
+    # Recall with both models flagging the same share of incidents (local-only's share at 0.5).
+    matched: list[dict[str, dict[str, float]]] = []
+    # Local-only under stronger l2: is the baseline weak only because it is untuned?
+    l2_grid = (0.01, 0.1, 0.3, 1.0, 3.0)
+    l2_sweep: dict[float, list[dict[str, dict[str, float]]]] = {l2: [] for l2 in l2_grid}
     for seed in seeds:
         world = World(synth.CORE_PROFILES, seed)
         methods["always_serious"].append(always_serious(world))
         methods["local_only"].append(local_only(world))
         methods["pooled"].append(pooled(world))
+        for l2 in l2_grid:
+            l2_sweep[l2].append({slug: evaluate(_fit(*world.train[slug], l2=l2), *world.eval[slug])
+                                 for slug in world.train})
         for name, z in (("flar_td", 0.35), ("flar_td_no_noise", 0.0)):
             run = federated(world, FlarConfig(noise_multiplier=z), rounds)
             methods[name].append(run["final"])
@@ -270,44 +303,71 @@ def e1_utility(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
             if name == "flar_td":
                 published.append(run["published"])
                 rejected.append(run["rejected"])
+                row = {}
+                for slug in world.train:
+                    X, y = world.eval[slug]
+                    local_w = _fit(*world.train[slug])
+                    share = flagged_share(local_w, X)
+                    row[slug] = {"local_flagged": share,
+                                 "flar_flagged": flagged_share(run["weights"], X),
+                                 "local_recall": recall_at_share(local_w, X, y, share),
+                                 "flar_recall_matched": recall_at_share(run["weights"], X, y, share)}
+                matched.append(row)
     return {
         "description": "Held-out F1/recall/precision/AUC per organization after "
-                       f"{rounds} rounds; local-only and pooled are single fits.",
+                       f"{rounds} attempts; local-only and pooled are single fits.",
         "methods": {m: _aggregate(v) for m, v in methods.items()},
         "curves": {m: {"mean": np.mean(c, axis=0).round(4).tolist(),
                        "std": np.std(c, axis=0, ddof=1).round(4).tolist()} for m, c in curves.items()},
         "published_versions": _mean_std(published),
         "rejected_attempts": _mean_std(rejected),
+        "matched_flag_rate": _aggregate(matched),
+        "local_only_l2_sweep": {f"{l2:g}": _aggregate(v) for l2, v in l2_sweep.items()},
     }
 
 
 def e2_privacy_utility(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
     grid = [0.0, 0.35, 1.0, 2.0, 4.0, 8.0, 16.0]
-    rows = []
-    for z in grid:
-        finals, releases, pubs, rejected = [], [], [], []
+    # The published-model view depends on the aggregation weights, so it is computed for
+    # each organization with the reference federation's actual sample counts.
+    sizes = {p.slug: p.resolved for p in synth.CORE_PROFILES}
+    weights = list(sizes.values())
+
+    def run_grid_point(z: float, gate: bool) -> dict[str, Any]:
+        finals, releases, pubs, rejected, flagged = [], [], [], [], []
         for seed in seeds:
             world = World(synth.CORE_PROFILES, seed)
-            run = federated(world, FlarConfig(noise_multiplier=z), rounds, track=False)
+            run = federated(world, FlarConfig(noise_multiplier=z), rounds, track=False, gate=gate)
             finals.append(run["final"])
             releases.append(run["releases_max"])
             pubs.append(run["published"])
             rejected.append(run["rejected"])
-        agg = _aggregate(finals)["macro"]
+            flagged.append(float(np.mean([flagged_share(run["weights"], world.eval[s][0])
+                                          for s in world.eval])))
         T = int(max(releases))
         coord = privacy.coordinator_view(z, T, DELTA)
-        pub = privacy.published_view(z, T, [1] * 5, 0, DELTA)
-        rows.append({
+        return {
             "noise_multiplier": z,
-            "macro": agg,
+            "gate": gate,
+            "macro": _aggregate(finals)["macro"],
+            "flagged_share": _mean_std(flagged),
             "releases": T,
             "published_versions": _mean_std(pubs),
             "rejected_attempts": _mean_std(rejected),
             "epsilon_coordinator": coord.epsilon,
-            "epsilon_published_equal_weights": pub.epsilon,
+            "epsilon_published_equal_weights": privacy.published_view(z, T, [1] * 5, 0, DELTA).epsilon,
+            "epsilon_published_by_org": {
+                slug: privacy.published_view(z, T, weights, k, DELTA).epsilon
+                for k, slug in enumerate(sizes)},
             "epsilon_per_release_coordinator": privacy.coordinator_view(z, 1, DELTA).epsilon,
-        })
-    return {"delta": DELTA, "rounds": rounds, "rows": rows}
+        }
+
+    rows = [run_grid_point(z, gate=True) for z in grid]
+    # Why does F1 stay near the always-serious level at high noise? Run the highest noise
+    # level without the benchmark gate to separate the gate's selection from the noise.
+    gate_off = [run_grid_point(16.0, gate=False)]
+    return {"delta": DELTA, "rounds": rounds, "sample_counts": sizes, "rows": rows,
+            "gate_off": gate_off}
 
 
 def e3_cap(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
@@ -325,19 +385,25 @@ def e3_cap(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
 
 def e4_poisoning(seeds: Sequence[int], rounds: int) -> dict[str, Any]:
     scenarios = []
-    for cohort_name, honest in (("6 participants (no trimming)", synth.CORE_PROFILES),
-                                ("10 participants (trimming active)", synth.ALL_PROFILES[:9])):
+    # The third cohort is the ten-participant cohort with trimming switched off. Without it,
+    # a difference between six and ten participants could come from trimming, from the larger
+    # honest weight diluting the attacker, or from screening; this arm isolates trimming.
+    cohorts = (("6 participants (no trimming)", synth.CORE_PROFILES, FlarConfig(), (40, 500)),
+               ("10 participants (trimming active)", synth.ALL_PROFILES[:9], FlarConfig(), (40, 500)),
+               ("10 participants (trimming off)", synth.ALL_PROFILES[:9],
+                FlarConfig(trim_fraction=0.0), (500,)))
+    for cohort_name, honest, config, claims in cohorts:
         for kind in ("none", "scaled_sign_flip", "sign_flip", "suppress_ransomware"):
-            for claimed in ((None,) if kind == "none" else (40, 500)):
+            for claimed in ((None,) if kind == "none" else claims):
                 finals = []
                 rejected_contribs = []
                 for seed in seeds:
                     world = World(honest, seed)
                     if kind == "none":
-                        run = federated(world, FlarConfig(), rounds, track=False,
+                        run = federated(world, config, rounds, track=False,
                                         extra=[_ATTACKER_PROFILE])
                     else:
-                        run = federated(world, FlarConfig(), rounds, track=False,
+                        run = federated(world, config, rounds, track=False,
                                         extra=[_ATTACKER_PROFILE],
                                         participant_factory=attacker(kind, claimed))
                     finals.append(run["final"])
@@ -450,15 +516,22 @@ def e8_cost(seed: int) -> dict[str, Any]:
 
 def e9_accounting() -> dict[str, Any]:
     zs = [0.35, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0]
+    sizes = {p.slug: p.resolved for p in synth.CORE_PROFILES}
+    weights = list(sizes.values())
     table = []
     for z in zs:
-        row = {"noise_multiplier": z}
+        row: dict[str, Any] = {"noise_multiplier": z}
         for T in (1, 10, 20, 50):
             row[f"coordinator_T{T}"] = round(privacy.coordinator_view(z, T, DELTA).epsilon, 3)
             row[f"published5_T{T}"] = round(privacy.published_view(z, T, [1] * 5, 0, DELTA).epsilon, 3)
+        # Published-model view after 20 releases, per organization, with the actual weights.
+        row["published_T20_by_org"] = {
+            slug: round(privacy.published_view(z, 20, weights, k, DELTA).epsilon, 3)
+            for k, slug in enumerate(sizes)}
         table.append(row)
     required = {f"epsilon_{e}": round(privacy.noise_for_epsilon(e, 20, DELTA), 2) for e in (1, 3, 8)}
-    return {"delta": DELTA, "table": table, "noise_required_for_20_releases": required,
+    return {"delta": DELTA, "sample_counts": sizes, "table": table,
+            "noise_required_for_20_releases": required,
             "rdp_check": {f"z{z}": {"exact": round(privacy.coordinator_view(z, 20).epsilon, 3),
                                     "rdp_bound": round(privacy.coordinator_view(z, 20).epsilon_rdp_bound, 3)}
                           for z in (1.0, 4.0, 16.0)}}

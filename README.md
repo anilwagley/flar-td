@@ -65,9 +65,18 @@ To reproduce the evaluation (about 15 minutes on a laptop):
 ```bash
 flar-td experiments --out results --seeds 10 --rounds 20
 flar-td figures --results results
+flar-td export --results results --to <paper folder>
 ```
 
-`results/` holds one JSON file per experiment, and `results/figures/` holds the plots.
+`results/` holds one JSON file per experiment, and `results/figures/` holds the plots. The seeds
+run consecutively from 2026, so `--seeds 10` uses 2026 to 2035; each seed changes both the
+synthetic data and the noise.
+
+`flar-td export` copies the figures into `<paper folder>/figures/` and writes LaTeX tables to
+`<paper folder>/tables/`. Every number quoted in the technical report is written there too, as a
+macro in `tables/numbers.tex`, so none is typed by hand. It also writes tables the report leaves
+out for space: per-organization F1 and recall, the full noise sweep, and the cap, poisoning and
+minimum-cohort experiments.
 
 ## How it works
 
